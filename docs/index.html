@@ -1078,18 +1078,91 @@ function skryjObrazekVozu() {
   img.removeAttribute('src');
 }
 
-// Registr někdy neposílá klíč katalogu. CRKB 81 kW patří u Octavie do generace III.
+// Jednoznačné kombinace kódu motoru a výkonu pro Octavii II a III z katalogu vozů.
+var OCTAVIA_PODLE_MOTORU = {
+  "AZV 100": "skoda--octavia-ii--2.0-tdi-100kw",
+  "BGU 75": "skoda--octavia-ii--1.6-75kw",
+  "BJB 77": "skoda--octavia-ii--1.9-tdi-77kw",
+  "BKC 77": "skoda--octavia-ii--1.9-tdi-77kw",
+  "BKD 103": "skoda--octavia-ii--2.0-tdi-16v-103kw",
+  "BLF 85": "skoda--octavia-ii--1.6-fsi-85kw",
+  "BLR 110": "skoda--octavia-ii--2.0-fsi-110kw",
+  "BLS 77": "skoda--octavia-ii--1.9-tdi-77kw",
+  "BLY 110": "skoda--octavia-ii--2.0-fsi-110kw",
+  "BMM 103": "skoda--octavia-ii--2.0-tdi-103kw",
+  "BMN 125": "skoda--octavia-ii--2.0-tdi-rs-125kw",
+  "BSE 75": "skoda--octavia-ii--1.6-75kw",
+  "BSF 75": "skoda--octavia-ii--1.6-75kw",
+  "BUD 59": "skoda--octavia-ii--1.4-59kw",
+  "BVY 110": "skoda--octavia-ii--2.0-fsi-110kw",
+  "BVZ 110": "skoda--octavia-ii--2.0-fsi-110kw",
+  "BWA 147": "skoda--octavia-ii--2.0-tfsi-147kw",
+  "BXE 77": "skoda--octavia-ii--1.9-tdi-77kw",
+  "BZB 118": "skoda--octavia-ii--1.8-tsi-118kw",
+  "CAXA 90": "skoda--octavia-ii--1.4-tsi-90kw",
+  "CAYC 77": "skoda--octavia-ii--1.6-tdi-77kw",
+  "CBZB 77": "skoda--octavia-ii--1.2-tsi-77kw",
+  "CCSA 75": "skoda--octavia-ii--1.6-75kw",
+  "CCZA 147": "skoda--octavia-ii--2.0-tfsi-147kw",
+  "CDAA 118": "skoda--octavia-ii--1.8-tsi-118kw",
+  "CDAB 112": "skoda--octavia-ii--1.8-tsi-112kw",
+  "CEGA 125": "skoda--octavia-ii--2.0-tdi-rs-125kw",
+  "CFHC 103": "skoda--octavia-ii--2.0-tdi-16v-103kw",
+  "CFHF 81": "skoda--octavia-ii--2.0-tdi-81kw",
+  "CGGA 59": "skoda--octavia-ii--1.4-59kw",
+  "CHHA 169": "skoda--octavia-iii--2.0-tsi-rs-169kw",
+  "CHHB 162": "skoda--octavia-iii--2.0-tsi-rs-162kw",
+  "CHPA 103": "skoda--octavia-iii--1.4-tsi-103kw",
+  "CHPB 110": "skoda--octavia-iii--1.4-tsi-110kw",
+  "CHZD 85": "skoda--octavia-iii--1.0-tsi-85kw",
+  "CJSA 132": "skoda--octavia-iii--1.8-tsi-132kw",
+  "CJSB 132": "skoda--octavia-iii--1.8-tsi-4x4-132kw",
+  "CJZA 77": "skoda--octavia-iii--1.2-tsi-77kw",
+  "CJZB 63": "skoda--octavia-iii--1.2-tsi-63kw",
+  "CKFB 105": "skoda--octavia-iii--2.0-tdi-105kw",
+  "CKFC 110": "skoda--octavia-iii--2.0-tdi-110kw",
+  "CLCA 81": "skoda--octavia-ii--2.0-tdi-81kw",
+  "CLCB 103": "skoda--octavia-ii--2.0-tdi-16v-103kw",
+  "CLHA 77": "skoda--octavia-iii--1.6-tdi-4x4-77kw",
+  "CLHB 66": "skoda--octavia-iii--1.6-tdi-66kw",
+  "CRKB 81": "skoda--octavia-iii--1.6-tdi-4x4-81kw",
+  "CRMB 110": "skoda--octavia-iii--2.0-tdi-110kw",
+  "CUNA 135": "skoda--octavia-iii--2.0-tdi-rs-135kw",
+  "CUPA 135": "skoda--octavia-iii--2.0-tdi-rs-135kw",
+  "CWVA 81": "skoda--octavia-iii--1.6-81kw",
+  "CXXA 66": "skoda--octavia-iii--1.6-tdi-66kw",
+  "CXXB 81": "skoda--octavia-iii--1.6-tdi-4x4-81kw",
+  "CYKA 110": "skoda--octavia-iii--2.0-tdi-110kw",
+  "CYVA 63": "skoda--octavia-iii--1.2-tsi-63kw",
+  "CYVB 81": "skoda--octavia-iii--1.2-tsi-81kw",
+  "CZDA 110": "skoda--octavia-iii--1.4-tsi-110kw",
+  "DADA 110": "skoda--octavia-iii--1.5-tsi-110kw",
+  "DBKA 81": "skoda--octavia-iii--1.6-tdi-81kw",
+  "DCYA 110": "skoda--octavia-iii--2.0-tdi-110kw",
+  "DDYA 85": "skoda--octavia-iii--1.6-tdi-85kw",
+  "DDYB 66": "skoda--octavia-iii--1.6-tdi-66kw",
+  "DFFA 110": "skoda--octavia-iii--2.0-tdi-110kw",
+  "DGTE 85": "skoda--octavia-iii--1.6-tdi-4x4-85kw",
+  "DHGA 180": "skoda--octavia-iii--2.0-tsi-rs-180kw",
+  "DJGA 135": "skoda--octavia-iii--2.0-tdi-rs-135kw",
+  "DKRA 85": "skoda--octavia-iii--1.0-tsi-85kw",
+  "DKRF 85": "skoda--octavia-iii--1.0-tsi-85kw",
+  "DKTB 180": "skoda--octavia-iii--2.0-tsi-rs-180kw",
+  "DKZA 140": "skoda--octavia-iii--2.0-tsi-140kw"
+};
+
 function obrazekPodleMotoru_(data) {
   function normalizuj(hodnota) {
     return String(hodnota || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
   }
   var znacka = normalizuj(data.znacka);
   var model = normalizuj(data.model).replace(/^SKODA\s+/, '');
-  if (znacka === 'SKODA' && /^OCTAVIA(?: III)?(?: [CK]OMBI)?$/.test(model)
-      && normalizuj(data.kodMotoru) === 'CRKB' && /^81(?:\b|$)/.test(String(data.vykon || '').trim())) {
-    return 'skoda--octavia-iii--1.6-tdi-81kw';
-  }
-  return null;
+  var modelOctavie = /^OCTAVIA(?: (IV|III|II|I))?(?: [CK]OMBI)?$/.exec(model);
+  var vykon = /^([0-9]+)(?:\s*(?:KW|\/)|$)/.exec(normalizuj(data.vykon));
+  if (znacka !== 'SKODA' || !modelOctavie || !vykon) return null;
+  var slug = OCTAVIA_PODLE_MOTORU[normalizuj(data.kodMotoru) + ' ' + vykon[1]];
+  if (slug && modelOctavie[1] && !slug.startsWith('skoda--octavia-' + modelOctavie[1].toLowerCase() + '--')) return null;
+  return slug || null;
 }
 
 async function nastavObrazekVozu(slug) {
