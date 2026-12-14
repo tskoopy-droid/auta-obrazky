@@ -1165,13 +1165,23 @@ function obrazekPodleMotoru_(data) {
   return slug || null;
 }
 
+// U známé generace a karoserie používáme první registraci jako odhad faceliftu.
+function fotkaFaceliftu_(cesta, registrace) {
+  var auto = /^auta-test\/(skoda--octavia-(ii|iii)(?:--combi)?)--[a-z]+\.webp$/.exec(cesta);
+  var rok = /(?:^|\D)((?:19|20)\d{2})(?=\D|$)/.exec(String(registrace || ''));
+  if (!auto || !rok) return null;
+  var odRoku = auto[2] === 'ii' ? 2009 : 2017;
+  if (Number(rok[1]) < odRoku) return null;
+  return 'auta-test/' + auto[1] + '--facelift--seda.webp';
+}
+
 async function nastavObrazekVozu(slug) {
   var stavPriNacteni = stav;
   var barva=souborBarvyVozu_(stav.barva);
   var [url,backup]=fotoTest(slug,stav.oznaceni || stav.model,stav.karoserie,barva);
   if(!url)return;
   var img=document.getElementById('autoObrazekImg');
-  var cesty = [url, backup].filter(Boolean).map(function(cesta) {
+  var cesty = [fotkaFaceliftu_(url, stav.rokRegistrace), url, backup].filter(Boolean).map(function(cesta) {
     var soubor = cesta.slice('auta-test/'.length);
     var model = soubor.slice(0, soubor.lastIndexOf('--'));
     var znacka = model.includes('--') ? model.split('--')[0] : 'mg';
