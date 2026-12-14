@@ -996,7 +996,7 @@ function nactiVin() {
         var naceneni = await sLimitemVin_(naceneniHned, 2000, null);
         slug = naceneni && naceneni.slug;
       }
-      await zobrazAuto(slug);
+      await zobrazAuto(slug, data.obsah);
       if (!slug) {
         var stavPriNacteni = stav;
         naceneniHned.then(function(pozdejsi) {
@@ -1025,7 +1025,7 @@ function nactiVin() {
  * protože to je jen odhad modelového roku/roku výroby a nemusí sedět
  * na to, co má zákazník v TP.
  */
-async function zobrazAuto(slug) {
+async function zobrazAuto(slug, obsahMotoru) {
   skryjObrazekVozu();
   var znacka = String(stav.znacka || '').trim().normalize('NFC');
   var model = String(stav.model || '').trim().normalize('NFC');
@@ -1037,10 +1037,14 @@ async function zobrazAuto(slug) {
   }
   document.getElementById('autoZnacka').textContent = znacka;
   document.getElementById('autoModel').textContent = model;
+  var objemMotoru = Number(String(obsahMotoru || '').trim().replace(/(?:cm[³3]|ccm)$/i, '')
+    .replace(/\s/g, '').replace(',', '.'));
   var rows = [
     ['Rok 1. registrace', stav.rokRegistrace],
     ['Kód motoru', stav.kodMotoru],
     ['Max. výkon', stav.vykon + ' kW'],
+    ['Objem motoru', Number.isInteger(objemMotoru) && objemMotoru > 0
+      ? objemMotoru.toLocaleString('cs-CZ') + ' cm³' : ''],
   ];
   var html = '';
   rows.forEach(function(r) {
