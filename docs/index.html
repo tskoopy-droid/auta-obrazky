@@ -178,7 +178,13 @@ window.GAS_NACTENO.then(odesliMereniOleje);
      Bez obrázku zůstane karta jako dřív: logo a název v řádku. */
   .auto-obrazek{flex:0 0 40%;min-width:0;aspect-ratio:3/2;margin-left:-8px;}
   .auto-obrazek img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;}
-  .s-obrazkem .auto-hlavicka{gap:8px;margin-bottom:10px;}
+  #cardAuto.s-obrazkem{--sirka-sloupce-fotky:40%;}
+  #cardAuto.s-obrazkem .auto-hlavicka{display:grid;grid-template-columns:var(--sirka-sloupce-fotky) minmax(0,1fr);
+    gap:0;align-items:start;margin-bottom:10px;}
+  #cardAuto.s-obrazkem .auto-obrazek{margin-left:0;transform:translateX(-8px);}
+  #cardAuto.s-obrazkem .info-table{table-layout:fixed;}
+  #cardAuto.s-obrazkem .info-table td:first-child{width:var(--sirka-sloupce-fotky);padding-right:8px;}
+  #cardAuto.s-obrazkem .info-table td:last-child{padding-left:0;text-align:left;overflow-wrap:anywhere;}
   .s-obrazkem .auto-nazev{display:grid;flex:1;min-width:0;align-items:center;
     grid-template-columns:auto minmax(0,1fr);
     grid-template-areas:"logo znacka" "model model";gap:3px 8px;}
