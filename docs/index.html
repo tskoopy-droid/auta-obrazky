@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <base href="https://mat-servis.cz/">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -941,8 +942,13 @@ function nactiVin() {
 
   // Nacenění a vozidlo (STK) se spouští hned s VINem, ne až po registru — GAS si
   // údaje z registru načte sám, takže cena je hotová o dobu dotazu na VIN dřív (2026-12-09).
+  var slugZNaceneni = null;
   var naceneniHned = fetch(VIN_PROXY + '?vin=' + vin + '&action=naceneni&trvale=1', { redirect: 'follow' })
     .then(function(r) { return r.json(); })
+    .then(function(naceneni) {
+      slugZNaceneni = naceneni && naceneni.slug;
+      return naceneni;
+    })
     .catch(function() { return null; });
   var vozidloHned = fetch(VIN_PROXY + '?action=vozidlo&vin=' + vin, { redirect: 'follow' })
     .then(function(r) { return r.json(); })
@@ -997,11 +1003,11 @@ function nactiVin() {
       // ── TEST: fotky olejů z nabídky se načtou, hned jak přijde nacenění ──
       stav.naceneniPromise.then(prednactiFotkyOleju_);
 
-      // Registr a nacenění běží souběžně. Kartu odkryjeme až s připravenou fotkou.
-      var slug = data.slug;
+      // Pokud registr stačí k výběru obrázku, nečekáme na výsledky nacenění.
+      var slug = data.slug || slugZNaceneni || obrazekPodleMotoru_(data);
       if (!slug) {
         var naceneni = await sLimitemVin_(naceneniHned, 2000, null);
-        slug = (naceneni && naceneni.slug) || obrazekPodleMotoru_(data);
+        slug = naceneni && naceneni.slug;
       }
       await zobrazAuto(slug);
       if (!slug) {
