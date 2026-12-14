@@ -31,43 +31,253 @@ const motoryTest={"mg--mg-3--1.5-85kw": "mg3-zp2", "mg--mg-3--1.5-hybrid-143kw":
 })({"skoda--fabia-i--1.0-37kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.2-40kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.2-47kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-16v-55kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-16v-74kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-44kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-50kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-tdi-51kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-tdi-55kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.4-tdi-59kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.9-sdi-47kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.9-tdi-74kw": "skoda--fabia-i--combi", "skoda--fabia-i--1.9-tdi-rs-96kw": "skoda--fabia-i--combi", "skoda--fabia-i--2.0-85kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.2-40kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.2-47kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-16v-55kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-16v-74kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-44kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-50kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-tdi-51kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-tdi-55kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-tdi-59kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.9-sdi-47kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.9-tdi-74kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--2.0-85kw": "skoda--fabia-i--combi", "skoda--fabia-i-combi--1.4-16v-59kw": "skoda--fabia-i--combi", "skoda--fabia-ii--1.2-12v-44kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.2-44kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.2-51kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.2-tdi-55kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.2-tsi-63kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.2-tsi-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.4-63kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.4-tdi-51kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.4-tdi-59kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.4-tsi-rs-132kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.6-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.6-tdi-55kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.6-tdi-66kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.6-tdi-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii--1.9-tdi-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-12v-44kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-44kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-51kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-tdi-55kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-tsi-63kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.2-tsi-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.4-63kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.4-tdi-51kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.4-tdi-59kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.4-tsi-rs-132kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.6-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.6-tdi-55kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.6-tdi-66kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.6-tdi-77kw": "skoda--fabia-ii--combi", "skoda--fabia-ii-combi--1.9-tdi-77kw": "skoda--fabia-ii--combi", "skoda--octavia-i--1.4-16v-55kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.4-44kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.6-55kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.6-74kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.6-75kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.8-92kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.8-t-110kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.8-t-4x4-110kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.9-sdi-50kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.9-tdi-66kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.9-tdi-74kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.9-tdi-81kw": "skoda--octavia-i--combi", "skoda--octavia-i--1.9-tdi-96kw": "skoda--octavia-i--combi", "skoda--octavia-i--2.0-85kw": "skoda--octavia-i--combi", "skoda--octavia-i--rs-1.8-t-132kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.4-16v-55kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.6-55kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.6-74kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.6-75kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.8-t-110kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.8-t-4x4-110kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-sdi-50kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-66kw": "skoda--octavia-i--combi", "skoda--octavia-i-karoserie-kombi--1.9-tdi-66kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-74kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-81kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-96kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--2.0-85kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--rs-1.8-t-132kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.8-20v-92kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--2.0-4x4-85kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-4x4-66kw": "skoda--octavia-i--combi", "skoda--octavia-i-combi--1.9-tdi-4x4-74kw": "skoda--octavia-i--combi", "skoda--octavia-i-karoserie-kombi--1.9-d-50kw": "skoda--octavia-i--combi", "skoda--superb-ii--1.4-tsi-92kw": "skoda--superb-ii--combi", "skoda--superb-ii--1.6-tdi-77kw": "skoda--superb-ii--combi", "skoda--superb-ii--1.8-tsi-118kw": "skoda--superb-ii--combi", "skoda--superb-ii--1.8-tsi-4x4-118kw": "skoda--superb-ii--combi", "skoda--superb-ii--1.9-tdi-77kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tdi-103kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tdi-125kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tdi-16v-103kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tdi-16v-4x4-103kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tdi-4x4-125kw": "skoda--superb-ii--combi", "skoda--superb-ii--2.0-tfsi-147kw": "skoda--superb-ii--combi", "skoda--superb-ii--3.6-fsi-4x4-191kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--1.4-tsi-92kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--1.6-tdi-77kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--1.8-tsi-118kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--1.8-tsi-4x4-118kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--1.9-tdi-77kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tdi-103kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tdi-125kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tdi-16v-103kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tdi-16v-4x4-103kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tdi-4x4-125kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--2.0-tfsi-147kw": "skoda--superb-ii--combi", "skoda--superb-ii-kombi--3.6-v6-4x4-191kw": "skoda--superb-ii--combi", "skoda--octavia-iii--1.0-tsi-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.2-tsi-63kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.2-tsi-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.2-tsi-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.4-tsi-103kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.4-tsi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.5-tsi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-4x4-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-4x4-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-4x4-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-66kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.6-tdi-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.8-tsi-132kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--1.8-tsi-4x4-132kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tdi-tdi-rs-4x4-135kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tdi-105kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tdi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tdi-4x4-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tdi-rs-135kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tsi-140kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tsi-4x4-140kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tsi-rs-162kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tsi-rs-169kw": "skoda--octavia-iii--combi", "skoda--octavia-iii--2.0-tsi-rs-180kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.0-tsi-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.2-tsi-63kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.2-tsi-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.2-tsi-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.4-tsi-103kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.4-tsi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.5-tsi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-4x4-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-4x4-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-4x4-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-66kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-77kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-81kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-tdi-85kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.8-tsi-132kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.8-tsi-4x4-132kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tdi-tdi-rs-4x4-135kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tdi-105kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tdi-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tdi-4x4-110kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tdi-rs-135kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tsi-140kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tsi-4x4-140kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tsi-rs-162kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tsi-rs-169kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--2.0-tsi-rs-180kw": "skoda--octavia-iii--combi", "skoda--octavia-iii-combi--1.6-sre-81kw": "skoda--octavia-iii--combi", "skoda--felicia-ii--1.6-55kw": "skoda--felicia-ii--combi", "skoda--felicia-ii--1.9-d-47kw": "skoda--felicia-ii--combi", "skoda--felicia-ii-kombi--1.6-55kw": "skoda--felicia-ii--combi", "skoda--felicia-ii-kombi--1.9-d-47kw": "skoda--felicia-ii--combi", "skoda--fabia-iii--1.0-44kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.0-55kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.0-tsi-70kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.0-tsi-81kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.2-tsi-66kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.2-tsi-81kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.4-tdi-55kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.4-tdi-66kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.4-tdi-77kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.4-tsi-r5-92kw": "skoda--fabia-iii--combi", "skoda--fabia-iii--1.6-81kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.0-44kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.0-55kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.0-tsi-70kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.0-tsi-81kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.2-tsi-66kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.2-tsi-81kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.4-tdi-55kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.4-tdi-66kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.4-tdi-77kw": "skoda--fabia-iii--combi", "skoda--fabia-iii-kombi--1.6-81kw": "skoda--fabia-iii--combi", "skoda--octavia-ii--1.2-tsi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.4-55kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.4-59kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.4-tsi-90kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.6-75kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.6-fsi-85kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.6-tdi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.8-tsi-112kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.8-tsi-118kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--1.9-tdi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-fsi-110kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tfsi-147kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tdi-100kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tdi-103kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tdi-16v-103kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tdi-81kw": "skoda--octavia-ii--combi", "skoda--octavia-ii--2.0-tdi-rs-125kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.2-tsi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.4-55kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.4-59kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.4-tsi-90kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.6-75kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.6-fsi-85kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.6-tdi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.8-tsi-112kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.8-tsi-118kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.9-tdi-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-fsi-110kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-103kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-16v-103kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-81kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-rs-125kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.8-tsi-4x4-112kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.8-tsi-4x4-118kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-fsi-4x4-110kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tfsi-147kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.6-tdi-4x4-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--1.9-tdi-4x4-77kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-16v-100kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-16v-4x4-103kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-4x4-81kw": "skoda--octavia-ii--combi", "skoda--octavia-ii-combi--2.0-tdi-4x4-103kw": "skoda--octavia-ii--combi", "skoda--octavia-iv--1.0-tsi-81kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.0-tsi-e-tec-81kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.4-tsi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.5-tsi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.5-tsi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.5-etsi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tsi-rs-195kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-105kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-rs-147kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-4x4-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-rs-4x4-147kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tdi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tsi-4x4-140kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tsi-4x4-150kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--2.0-tsi-rs-180kw": "skoda--octavia-iv--combi", "skoda--octavia-iv--1.5-tsi-e-tec-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.0-tsi-81kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.0-tsi-e-tec-81kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.4-tsi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.5-tsi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.5-tsi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.5-etsi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-105kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-4x4-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-85kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tsi-4x4-140kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tsi-4x4-150kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tsi-rs-180kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.6-sre-81kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-rs-tsi-195kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--1.5-tsi-e-tec-110kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-rs-147kw": "skoda--octavia-iv--combi", "skoda--octavia-iv-combi--2.0-tdi-rs-4x4-147kw": "skoda--octavia-iv--combi", "skoda--superb-iii--1.4-tsi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii--1.4-tsi-4x4-110kw": "skoda--superb-iii--combi", "skoda--superb-iii--1.4-tsi-92kw": "skoda--superb-iii--combi", "skoda--superb-iii--1.5-tsi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii--1.6-tdi-88kw": "skoda--superb-iii--combi", "skoda--superb-iii--1.8-tsi-132kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-140kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-147kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-4x4-110kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-4x4-140kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-4x4-147kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tdi-90kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tsi-140kw-2020": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tsi-140kw-2019": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tfsi-162kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tsi-4x4-200kw": "skoda--superb-iii--combi", "skoda--superb-iii--2.0-tfsi-4x4-206kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.4-tsi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.4-tsi-4x4-110kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.4-tsi-92kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.5-tsi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.6-tdi-88kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--1.8-tsi-132kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-110kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-140kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-147kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-4x4-110kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-4x4-140kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-4x4-147kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tdi-90kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tsi-140kw-2": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tsi-140kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tsi-162kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tsi-4x4-200kw": "skoda--superb-iii--combi", "skoda--superb-iii-kombi--2.0-tsi-4x4-206kw": "skoda--superb-iii--combi", "skoda--superb-iv--1.5-tsi-mhev-110kw": "skoda--superb-iv--combi", "skoda--superb-iv--2.0-tdi-110kw": "skoda--superb-iv--combi", "skoda--superb-iv--2.0-tdi-4x4-142kw": "skoda--superb-iv--combi", "skoda--superb-iv--2.0-tsi-4x4-195kw": "skoda--superb-iv--combi", "skoda--superb-iv--2.0-tsi-150kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--1.5-tsi-mhev-110kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--2.0-tdi-110kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--2.0-tdi-4x4-142kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--2.0-tsi-4x4-195kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--2.0-tsi-150kw": "skoda--superb-iv--combi", "skoda--superb-iv-kombi--2.0-tsi-140kw": "skoda--superb-iv--combi"})];
 // Rok znamená první registraci. Při více modernizacích patří novější záznam výš.
 const FACELIFTY_VOZU = {
-  'skoda--octavia-ii': [
-    { odRoku: 2009, soubor: 'skoda--octavia-ii--facelift--seda.webp' },
+  "skoda--citigo": [
+    {
+      "odRoku": 2017,
+      "soubor": "skoda--citigo--facelift--seda.webp"
+    }
   ],
-  'skoda--octavia-ii--combi': [
-    { odRoku: 2009, soubor: 'skoda--octavia-ii--combi--facelift--seda.webp' },
+  "skoda--fabia-i": [
+    {
+      "odRoku": 2004,
+      "soubor": "skoda--fabia-i--facelift--seda.webp"
+    }
   ],
-  'skoda--octavia-iii': [
-    { odRoku: 2017, soubor: 'skoda--octavia-iii--facelift--seda.webp' },
+  "skoda--fabia-i--combi": [
+    {
+      "odRoku": 2004,
+      "soubor": "skoda--fabia-i--combi--facelift--seda.webp"
+    }
   ],
-  'skoda--octavia-iii--combi': [
-    { odRoku: 2017, soubor: 'skoda--octavia-iii--combi--facelift--seda.webp' },
+  "skoda--fabia-i--sedan": [
+    {
+      "odRoku": 2004,
+      "soubor": "skoda--fabia-i--sedan--facelift--seda.webp"
+    }
   ],
+  "skoda--fabia-ii": [
+    {
+      "odRoku": 2010,
+      "soubor": "skoda--fabia-ii--facelift--seda.webp"
+    }
+  ],
+  "skoda--fabia-ii--combi": [
+    {
+      "odRoku": 2010,
+      "soubor": "skoda--fabia-ii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--fabia-iii": [
+    {
+      "odRoku": 2018,
+      "soubor": "skoda--fabia-iii--facelift--seda.webp"
+    }
+  ],
+  "skoda--fabia-iii--combi": [
+    {
+      "odRoku": 2018,
+      "soubor": "skoda--fabia-iii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--felicia-ii": [
+    {
+      "odRoku": 1998,
+      "soubor": "skoda--felicia-ii--facelift--seda.webp"
+    }
+  ],
+  "skoda--felicia-ii--combi": [
+    {
+      "odRoku": 1998,
+      "soubor": "skoda--felicia-ii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--kamiq": [
+    {
+      "odRoku": 2024,
+      "soubor": "skoda--kamiq--facelift--seda.webp"
+    }
+  ],
+  "skoda--karoq": [
+    {
+      "odRoku": 2022,
+      "soubor": "skoda--karoq--facelift--seda.webp"
+    }
+  ],
+  "skoda--kodiaq-i": [
+    {
+      "odRoku": 2021,
+      "soubor": "skoda--kodiaq-i--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-i": [
+    {
+      "odRoku": 2000,
+      "soubor": "skoda--octavia-i--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-i--combi": [
+    {
+      "odRoku": 2000,
+      "soubor": "skoda--octavia-i--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-ii": [
+    {
+      "odRoku": 2009,
+      "soubor": "skoda--octavia-ii--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-ii--combi": [
+    {
+      "odRoku": 2009,
+      "soubor": "skoda--octavia-ii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-iii": [
+    {
+      "odRoku": 2017,
+      "soubor": "skoda--octavia-iii--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-iii--combi": [
+    {
+      "odRoku": 2017,
+      "soubor": "skoda--octavia-iii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-iv": [
+    {
+      "odRoku": 2024,
+      "soubor": "skoda--octavia-iv--facelift--seda.webp"
+    }
+  ],
+  "skoda--octavia-iv--combi": [
+    {
+      "odRoku": 2024,
+      "soubor": "skoda--octavia-iv--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--rapid-2012": [
+    {
+      "odRoku": 2017,
+      "soubor": "skoda--rapid-2012--facelift--seda.webp"
+    }
+  ],
+  "skoda--rapid-spaceback": [
+    {
+      "odRoku": 2017,
+      "soubor": "skoda--rapid-spaceback--facelift--seda.webp"
+    }
+  ],
+  "skoda--roomster": [
+    {
+      "odRoku": 2010,
+      "soubor": "skoda--roomster--facelift--seda.webp"
+    }
+  ],
+  "skoda--scala": [
+    {
+      "odRoku": 2024,
+      "soubor": "skoda--scala--facelift--seda.webp"
+    }
+  ],
+  "skoda--superb-i": [
+    {
+      "odRoku": 2006,
+      "soubor": "skoda--superb-i--facelift--seda.webp"
+    }
+  ],
+  "skoda--superb-ii": [
+    {
+      "odRoku": 2013,
+      "soubor": "skoda--superb-ii--facelift--seda.webp"
+    }
+  ],
+  "skoda--superb-ii--combi": [
+    {
+      "odRoku": 2013,
+      "soubor": "skoda--superb-ii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--superb-iii": [
+    {
+      "odRoku": 2019,
+      "soubor": "skoda--superb-iii--facelift--seda.webp"
+    }
+  ],
+  "skoda--superb-iii--combi": [
+    {
+      "odRoku": 2019,
+      "soubor": "skoda--superb-iii--combi--facelift--seda.webp"
+    }
+  ],
+  "skoda--yeti": [
+    {
+      "odRoku": 2014,
+      "soubor": "skoda--yeti--facelift--seda.webp"
+    }
+  ]
 };
+
+const SKODA_FOTKY_PRED_FACELIFTEM = {
+  'skoda--octavia-ii--combi': 'skoda--octavia-ii--combi--pred-faceliftem--seda.webp',
+};
+
+// Jiné barvy jsou v testovacím repozitáři nahrané jen pro tyto původní modely.
+const BARVY_SKODA_NA_WEBU = {
+  'skoda--octavia-ii': ['bila', 'modra', 'seda'],
+  'skoda--octavia-ii--combi': ['bila', 'modra', 'seda'],
+  'skoda--octavia-iii': ['bila','cerna','seda','modra','cervena','zelena','hneda','zluta','oranzova','fialova'],
+  'skoda--octavia-iii--combi': ['bila','cerna','seda','modra','cervena','zelena','hneda','zluta','oranzova','fialova'],
+};
+
+function klicFotky_(cesta) {
+  const soubor = cesta.slice('auta-test/'.length);
+  return soubor.slice(0, soubor.lastIndexOf('--'));
+}
 
 function fotkaFaceliftu_(cesta, registrace) {
   if (!cesta) return null;
-  const soubor = cesta.slice('auta-test/'.length);
-  const model = soubor.slice(0, soubor.lastIndexOf('--'));
+  const model = klicFotky_(cesta);
   const varianty = FACELIFTY_VOZU[model];
   const rok = /(?:^|\D)((?:19|20)\d{2})(?=\D|$)/.exec(String(registrace || ''));
   if (!varianty || !rok) return null;
   const vybrany = varianty.find(varianta => Number(rok[1]) >= varianta.odRoku);
-  return vybrany ? 'auta-test/' + vybrany.soubor : null;
+  const soubor = vybrany ? vybrany.soubor : SKODA_FOTKY_PRED_FACELIFTEM[model];
+  return soubor ? 'auta-test/' + soubor : null;
+}
+
+function fotkaVBarve_(model, barva) {
+  const github = typeof location !== 'undefined' && location.hostname === 'tskoopy-droid.github.io';
+  if (!model) return '';
+  const pouzeSeda = model === 'skoda--rapid-spaceback' || model === 'skoda--fabia-i--sedan';
+  if ((pouzeSeda || (github && model.startsWith('skoda--'))) && !(BARVY_SKODA_NA_WEBU[model] || ['seda']).includes(barva)) {
+    barva = 'seda';
+  }
+  return 'auta-test/' + model + '--' + barva + '.webp';
 }
 
 function fotoTest(slug, model, body, color, rokRegistrace) {
-  const key = motoryTest[slug];
-  const basic = typeof key === 'string' ? 'auta-test/' + key + '--' + color + '.webp' : '';
+  let key = motoryTest[slug];
+  const modelSlug = String(slug || '').split('--')[1];
+  const karoserie = String(body || '').trim().toUpperCase();
+  if (key === 'skoda--fabia-i' && (modelSlug === 'fabia-i-sedan' || karoserie === 'SEDAN')) {
+    key = 'skoda--fabia-i--sedan';
+  }
+  if (key === 'skoda--rapid-2012' && (modelSlug === 'rapid-spaceback' || /\bSPACEBACK\b/i.test(model))) {
+    key = 'skoda--rapid-spaceback';
+  }
+  const basic = typeof key === 'string' ? fotkaVBarve_(key, color) : '';
   let vybrana = basic;
   let zalozni = '';
   for (const pick of kombiTest) {
     const path = pick(slug, model, body, color, '');
     if (path) {
-      vybrana = 'auta-test/' + path.split('/').pop();
+      const soubor = path.split('/').pop();
+      vybrana = fotkaVBarve_(klicFotky_('auta-test/' + soubor), color);
       zalozni = basic;
       break;
     }
   }
-  return [fotkaFaceliftu_(vybrana, rokRegistrace), vybrana, zalozni].filter(Boolean);
+  return [...new Set([fotkaFaceliftu_(vybrana, rokRegistrace), vybrana, zalozni].filter(Boolean))];
 }
