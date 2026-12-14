@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Test obrázků aut | M&amp;T Servis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#17283f;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 28px,620px);margin:clamp(20px,7vw,64px) auto}
+header{margin-bottom:20px}header p{margin:0;color:#415571;font-weight:650}h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:6px 0}
+.card{background:#fff;border:1px solid #dfe6ef;border-radius:20px;padding:clamp(14px,4vw,25px);margin:14px 0}
+h2{font-size:19px;margin:0 0 12px}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;min-width:0}select,input,button{font:inherit;min-height:44px;border-radius:10px}
+select,input{padding:8px 10px;width:100%;margin-top:4px;color:#17283f;background:white;border:1px solid #9aacc3}
+button{color:white;background:#1f55b7;padding:8px 15px;border:0;font-weight:650;cursor:pointer}
+button:disabled{opacity:.55}.row{display:flex;gap:8px;align-items:end}.row label{flex:1}
+figure{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;gap:8px}
+figure img{width:100%;display:block;aspect-ratio:3/2;object-fit:contain;object-position:left center}
+figcaption{font-size:19px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}figcaption span{display:block}
+.status{color:#415571;font-size:14px;margin:10px 0 0}.status:empty{display:none}.error{color:#a62323}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><p>M&amp;T Servis</p><h1>Test obrázků aut</h1></header>
+<section class="card">
+<h2>Výběr fotky</h2>
+<div class="options">
+<label>Karoserie<select id="variant"><option value="skoda--octavia-ii">Octavia II</option><option value="skoda--octavia-ii--combi">Octavia II Combi</option></select></label>
+<label>Barva<select id="paint"><option value="modra">Modrá</option><option value="seda">Šedá</option><option value="bila">Bílá</option></select></label>
+</div>
+<figure><img id="sample" alt=""><figcaption><span>ŠKODA</span><span id="sampleName"></span></figcaption></figure>
+<p id="sampleStatus" class="status" role="status"></p>
+</section>
+<section class="card">
+<h2>Načtení podle VIN</h2>
+<form id="vinForm"><div class="row"><label for="vin">VIN<input id="vin" name="vin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="17 znaků" required></label><button id="submitVin">Načíst</button></div></form>
+<p class="status">Fotku vybíráme pro Octavii II v modré, šedé nebo bílé. U ostatních vozů se zobrazí dostupné údaje.</p>
+<figure id="vinResult" hidden><img id="vinPhoto" alt=""><figcaption><span id="vinBrand"></span><span id="vinModel"></span></figcaption></figure>
+<p id="vinStatus" class="status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const photoBase = 'https://raw.githubusercontent.com/tskoopy-droid/auta-obrazky/main/skoda/';
+const registryUrl = "https://script.google.com/macros/s/AKfycbzytqpchcUuufLG6G56OhK6NtBMWwudBH4aZMDVFK8PRXt7x4dOeWFxqwP1Ab4E67c0rw/exec";
+const id = name => document.getElementById(name);
+const variant = id('variant');
+const paint = id('paint');
+const photoUrl = (model, color) => photoBase + model + '--' + color + '.webp';
+
+function showSample() {
+  const name = variant.selectedOptions[0].textContent;
+  const color = paint.selectedOptions[0].textContent;
+  const image = id('sample');
+  const status = id('sampleStatus');
+  id('sampleName').textContent = name;
+  image.alt = 'Škoda ' + name + ', ' + color.toLowerCase();
+  status.classList.remove('error');
+  status.textContent = 'Načítám obrázek z GitHubu…';
+  image.onload = () => { status.textContent = 'Obrázek načten z GitHubu.'; };
+  image.onerror = () => {
+    status.textContent = 'Obrázek se nepodařilo načíst z GitHubu.';
+    status.classList.add('error');
+  };
+  image.src = photoUrl(variant.value, paint.value);
+}
+variant.addEventListener('change', showSample);
+paint.addEventListener('change', showSample);
+showSample();
+
+async function lookup(vin, action, timeout) {
+  const url = new URL(registryUrl);
+  url.searchParams.set('vin', vin);
+  url.searchParams.set('trvale', '1');
+  if (action) url.searchParams.set('action', action);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.json();
+  } finally { clearTimeout(timer); }
+}
+function selectPhoto(slug, data) {
+  const model = String(slug || '').split('--').slice(0, 2).join('--');
+  if (model !== 'skoda--octavia-ii' && model !== 'skoda--octavia-ii-combi') return '';
+  const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  const color = norm(data.barva).split(/[\s-]+/)[0];
+  if (!['modra', 'seda', 'bila'].includes(color)) return '';
+  const body = norm(data.karoserie);
+  const label = norm(data.obchodniOznaceni || data.model);
+  const wagon = !/^(sedan|liftback|hatchback)$/.test(body) &&
+    (model.endsWith('-combi') || body === 'ac' || /\b(combi|kombi)\b/.test(body + ' ' + label));
+  return photoUrl('skoda--octavia-ii' + (wagon ? '--combi' : ''), color);
+}
+id('vinForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = id('vinStatus');
+  const submit = id('submitVin');
+  if (submit.disabled) return;
+  const vin = id('vin').value.replace(/[\s-]/g, '').toUpperCase();
+  const result = id('vinResult');
+  result.hidden = true;
+  status.classList.remove('error');
+  if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) {
+    status.textContent = 'Zadej 17 znaků VIN bez písmen I, O a Q.';
+    status.classList.add('error');
+    return;
+  }
+  submit.disabled = true;
+  status.textContent = 'Načítám údaje o vozidle…';
+  try {
+    const pricing = lookup(vin, 'naceneni', 5000).catch(() => null);
+    const data = await lookup(vin, '', 15000);
+    if (!data || data.error || !data.model) throw new Error(data?.error || 'Registr nevrátil model vozidla.');
+    id('vinBrand').textContent = data.znacka;
+    id('vinModel').textContent = data.model;
+    const photo = id('vinPhoto');
+    const src = selectPhoto(data.slug || (await pricing)?.slug, data);
+    photo.hidden = true;
+    if (src) {
+      photo.src = src;
+      let timer;
+      try {
+        await Promise.race([photo.decode(), new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Fotka se načítá příliš dlouho.')), 2500);
+        })]);
+        photo.hidden = false;
+      } catch {
+        photo.removeAttribute('src');
+      } finally { clearTimeout(timer); }
+    }
+    result.hidden = false;
+    status.textContent = photo.hidden ? 'Údaje načteny. Pro tento výsledek se fotka nezobrazila.' : 'Údaje a obrázek načteny.';
+  } catch (error) {
+    status.classList.add('error');
+    status.textContent = error.name === 'AbortError' ? 'Registr neodpověděl včas. Zkus to znovu.' : String(error.message || 'VIN se nepodařilo načíst.');
+  } finally { submit.disabled = false; }
+});
+</script>
+</html>
