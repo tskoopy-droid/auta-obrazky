@@ -994,9 +994,16 @@ function nactiVin() {
       var slug = data.slug;
       if (!slug) {
         var naceneni = await sLimitemVin_(naceneniHned, 2000, null);
-        slug = naceneni && naceneni.slug;
+        slug = (naceneni && naceneni.slug) || obrazekPodleMotoru_(data);
       }
       await zobrazAuto(slug);
+      if (!slug) {
+        var stavPriNacteni = stav;
+        naceneniHned.then(function(pozdejsi) {
+          if (stav === stavPriNacteni && stav.vin === vin && pozdejsi && pozdejsi.slug
+              && typeof fotoTest === 'function') nastavObrazekVozu(pozdejsi.slug);
+        });
+      }
       btn.innerHTML = 'Načíst ' + svgArrow;
       btn.disabled = false;
     })
@@ -1097,7 +1104,22 @@ function skryjObrazekVozu() {
   img.removeAttribute('src');
 }
 
+// Registr někdy neposílá klíč katalogu. CRKB 81 kW patří u Octavie do generace III.
+function obrazekPodleMotoru_(data) {
+  function normalizuj(hodnota) {
+    return String(hodnota || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase();
+  }
+  var znacka = normalizuj(data.znacka);
+  var model = normalizuj(data.model).replace(/^SKODA\s+/, '');
+  if (znacka === 'SKODA' && /^OCTAVIA(?: III)?(?: [CK]OMBI)?$/.test(model)
+      && normalizuj(data.kodMotoru) === 'CRKB' && /^81(?:\b|$)/.test(String(data.vykon || '').trim())) {
+    return 'skoda--octavia-iii--1.6-tdi-81kw';
+  }
+  return null;
+}
+
 async function nastavObrazekVozu(slug) {
+  var stavPriNacteni = stav;
   var barva=souborBarvyVozu_(stav.barva);
   var [url,backup]=fotoTest(slug,stav.oznaceni || stav.model,stav.karoserie,barva);
   if(!url)return;
@@ -1112,10 +1134,12 @@ async function nastavObrazekVozu(slug) {
   for (var cesta of cesty) {
     img.src = cesta;
     try {
-      var nacteno = await sLimitemVin_(img.decode().then(function() { return true; }), 1200, false);
+      var nacteno = await sLimitemVin_(img.decode().then(function() { return true; }), 2500, false);
+      if (stav !== stavPriNacteni) return;
       if (nacteno) break;
       img.removeAttribute('src');
     } catch (chyba) {
+      if (stav !== stavPriNacteni) return;
       img.removeAttribute('src');
     }
   }
