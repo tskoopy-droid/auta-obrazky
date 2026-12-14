@@ -180,14 +180,15 @@ window.GAS_NACTENO.then(odesliMereniOleje);
   .auto-obrazek img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;}
   .s-obrazkem .auto-hlavicka{gap:8px;margin-bottom:10px;}
   .s-obrazkem .auto-nazev{display:grid;flex:1;min-width:0;align-items:center;
-    grid-template-columns:minmax(0,max-content) auto minmax(0,1fr);
-    grid-template-areas:"znacka logo ." "model model model";gap:3px 8px;}
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"logo znacka" "model model";gap:3px 8px;}
   .s-obrazkem .auto-logo{grid-area:logo;width:32px;height:32px;max-width:none;padding:5px;
     box-sizing:border-box;border:1.5px solid var(--border);border-radius:50%;
     background:#fff;object-position:center;}
   .s-obrazkem .auto-nazev .section-title{display:contents;color:var(--text);font-size:19px;
     font-weight:700;line-height:1.2;text-align:left;overflow-wrap:anywhere;}
   .s-obrazkem .auto-znacka{grid-area:znacka;}
+  .s-obrazkem .auto-nazev:has(.auto-logo[style*="display:none"],.auto-logo[style*="display: none"]) .auto-znacka{grid-column:1/-1;}
   .s-obrazkem .auto-model{grid-area:model;}
   /* Cena je vždy o řádek níž a zarovnaná doprava — pod názvem
      a značkou, ne vedle nich. */
